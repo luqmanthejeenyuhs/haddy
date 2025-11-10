@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Hadassah ❤️</title>
+<style>
+  body, html {margin:0; padding:0; font-family:'Poppins', sans-serif; background: #fff0f5; color:#4b0f2e; scroll-behavior: smooth; position:relative;}
+
+  header {
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    position:relative;
+    background: radial-gradient(circle, #ffe6eb, #ffd6e8);
+    overflow: hidden;
+  }
+
+  /* Background images for header */
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('pictures/hadassah1.jpg') center/cover no-repeat,
+                url('pictures/hadassah2.jpg') center/cover no-repeat;
+    opacity: 0.3;
+    z-index: 0;
+    filter: blur(5px);
+  }
+
+  header h1,
+  header button,
+  .audio-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  header h1 {font-size:3em; text-shadow:0 0 15px #ffb6c1; margin-bottom:20px;}
+  header button {padding:15px 40px; font-size:1.5em; border-radius:30px; border:none; background:#ff5c8d; color:white; cursor:pointer; box-shadow:0 0 15px rgba(255,105,180,0.6); transition:0.3s; margin-bottom:20px;}
+  header button:hover {transform: scale(1.05); background:#ff2f75;}
+
+  .audio-container audio {margin:10px 0; width:250px;}
+
+  section {padding:80px 10%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:40px; position:relative; opacity:0; transform:translateY(40px); transition: all 1s ease-in-out;}
+  section.visible {opacity:1; transform:translateY(0);}
+  section:nth-child(even){background:#fff6fb;}
+  section img, section video {width:45%; max-width:500px; border-radius:20px; box-shadow:0 0 20px rgba(255,105,180,0.4);}
+  section .text {width:45%; max-width:500px; font-size:1.2em; line-height:1.8em;}
+  section .text h2{font-size:2em; color:#b3005e; margin-bottom:20px;}
+
+  /* Slideshow */
+  .slideshow {position:relative; width:45%; max-width:500px; border-radius:20px; overflow:hidden; box-shadow:0 0 20px rgba(255,105,180,0.5);}
+  .slideshow img {position:absolute; width:100%; height:auto; opacity:0; transition:opacity 1s ease-in-out;}
+
+  /* Audio Player */
+  audio {width:100%; margin-top:20px;}
+
+  footer {text-align:center; padding:40px 0; font-size:1em; color:#6b6b6b; background:#fff6fb;}
+
+  /* Floating Hearts */
+  .hearts-container {position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:5;}
+  .heart {position:absolute; width:20px; height:20px; background: linear-gradient(180deg,#ff4f87,#ff9bb3); transform:rotate(45deg); border-radius:7px 7px 0 0; opacity:.8;}
+  .heart:before,.heart:after {content:''; position:absolute; width:20px; height:20px; background:inherit; border-radius:50%;}
+  .heart:before{top:-10px; left:0;}
+  .heart:after{left:10px; top:0;}
+
+  /* Poem Styles */
+  .poem-section {text-align:center; padding:80px 10%; background:#ffe6f0;}
+  .poem-section h2 {font-size:2.5em; color:#ff2f75; margin-bottom:30px;}
+  .poem-section p {font-size:1.3em; line-height:1.9em; color:#4b0f2e; margin-bottom:20px;}
+  .poem-caption {font-style:italic; font-size:1.1em; color:#b3005e; margin-bottom:40px;}
+</style>
+</head>
+<body>
+
+<header id="intro">
+  <h1>Welcome to Our Story 💖</h1>
+  <audio autoplay loop src="songs/sautisol.mp3"></audio>
+  <button id="enterBtn">Enter 💞</button>
+</header>
+
+<main id="mainContent" style="display:none">
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <section>
+    <div class="text">
+      <h2>My Love, Hadassah</h2>
+      <p>Every smile of yours lights up my world. Here is a collection of moments that show your beauty and grace.</p>
+      <p>play this</p>
+      <audio controls src="songs/olivia.mp3"></audio>
+    </div>
+    <img src="pictures/hadassah1.jpg" alt="Hadassah 1">
+  </section>
+
+  <section class="slideshow-section">
+    <div class="slideshow" id="slideshow1">
+      <img src="pictures/hadassah2.jpg" alt="Hadassah 2">
+      <img src="pictures/hadassah3.jpg" alt="Hadassah 3">
+      <img src="pictures/hadassah4.jpg" alt="Hadassah 4">
+    </div>
+    <div class="text">
+      <h2>Love</h2>
+      <p>Each photo is a memory, every smile frozen in time. You bring color to my world and warmth to my heart.</p>
+    </div>
+  </section>
+
+  <section>
+    <img src="pictures/hadassah5.jpg" alt="Hadassah 5">
+    <img src="pictures/hadassah6.jpg" alt="Hadassah 6">
+  </section>
+
+  <section class="slideshow-section">
+    <div class="slideshow" id="slideshow2">
+      <img src="pictures/hadassah7.jpg" alt="Hadassah 7">
+      <img src="pictures/hadassah8.jpg" alt="Hadassah 8">
+    </div>
+    <div class="text">
+      <h2>Forever Moments</h2>
+      <p>These snapshots are pieces of my heart. You are everything I dreamed of and more.</p>
+    </div>
+  </section>
+
+  <section>
+    <video src="pictures/hadassahvid1.mp4" controls></video>
+    <video src="pictures/hadassahvid2.mp4" controls></video>
+  </section>
+
+  <section>
+    <video src="pictures/hadassahvid3.mp4" controls></video>
+    <video src="pictures/hadassahvid4.mp4" controls></video>
+  </section>
+
+  <section class="poem-section">
+    <h2>Original Poem for Hadassah</h2>
+    <p class="poem-caption">For you, my love</p>
+    <p>In the quiet of your eyes, I see galaxies,<br>
+Where every heartbeat writes a love story,<br>
+And even the stars envy your light,<br>
+For in your presence, my world feels whole.</p>
+
+    <p>Your laughter is a melody that paints the sky,<br>
+Every glance you give, a sunrise in my soul,<br>
+Through storms and calm, your love is my anchor,<br>
+Guiding me always to where I belong.</p>
+
+    <p>And in the soft whispers of our nights,<br>
+I feel eternity in your embrace,<br>
+A love so deep, it transcends the world,<br>
+Every moment with you, a timeless grace.</p>
+
+    <p>With every breath, I am reminded of you,<br>
+My heart entwined with yours forever,<br>
+For Hadassah, my muse, my light, my life,<br>
+You are my everything, now and forever.</p>
+
+    <p>Play me:</p>
+    <audio controls src="songs/zaituni.mp3"></audio>
+
+    <h2>Dedicated Romantic Poem by Elizabeth Barrett Browning</h2>
+    <p>"How do I love thee? Let me count the ways.<br>
+I love thee to the depth and breadth and height<br>
+My soul can reach, when feeling out of sight<br>
+For the ends of Being and ideal Grace."</p>
+  </section>
+
+  <footer>
+    <p>Always with love ❤️ — This is our story, Hadassah.</p>
+  </footer>
+</main>
+
+<script>
+// Enter button
+const enterBtn=document.getElementById('enterBtn');
+const intro=document.getElementById('intro');
+const mainContent=document.getElementById('mainContent');
+enterBtn.addEventListener('click',()=>{
+  intro.style.display='none';
+  mainContent.style.display='block';
+});
+
+// Slideshow function
+function startSlideshow(slideshowId){
+  const container=document.getElementById(slideshowId);
+  const imgs=container.querySelectorAll('img');
+  let idx=0;
+  imgs[idx].style.opacity=1;
+  setInterval(()=>{
+    imgs[idx].style.opacity=0;
+    idx=(idx+1)%imgs.length;
+    imgs[idx].style.opacity=1;
+  },4000);
+}
+startSlideshow('slideshow1');
+startSlideshow('slideshow2');
+
+// Floating hearts animation
+const heartsContainer = document.getElementById('heartsContainer');
+function createHearts(count){
+  for(let i=0;i<count;i++){
+    const h = document.createElement('div'); h.className='heart';
+    h.style.left=Math.random()*100+'vw';
+    h.style.top=Math.random()*100+'vh';
+    const size=10+Math.random()*20; h.style.width=size+'px'; h.style.height=size+'px';
+    h.style.animationDuration=(5+Math.random()*5)+'s';
+    heartsContainer.appendChild(h);
+  }
+}
+createHearts(30);
+function animateHearts(){
+  const hearts=document.querySelectorAll('.heart');
+  hearts.forEach(h=>{
+    let top=parseFloat(h.style.top);
+    top-=0.3+Math.random()*0.7;
+    if(top<-10) top=100;
+    h.style.top=top+'vh';
+  });
+  requestAnimationFrame(animateHearts);
+}
+animateHearts();
+
+// Scroll-triggered fade-in sections
+const sections=document.querySelectorAll('section');
+function revealSections(){
+  const triggerBottom=window.innerHeight * 0.85;
+  sections.forEach(section=>{
+    const sectionTop=section.getBoundingClientRect().top;
+    if(sectionTop<triggerBottom){
+      section.classList.add('visible');
+    }
+  });
+}
+window.addEventListener('scroll',revealSections);
+window.addEventListener('load',revealSections);
+</script>
+</body>
+</html>
